@@ -51,7 +51,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 
 // Typed.js Animation
 const typed = new Typed('.typed-text', {
-    strings: ['Mobile App Developer', 'AWS Cloud Practitioner', 'Full Stack Engineer', 'UI/UX Enthusiast'],
+    strings: ['.NET Microservices Developer', 'Angular & KnockoutJS Developer', 'Azure & DevOps', 'React Native Developer'],
     typeSpeed: 50,
     backSpeed: 30,
     loop: true
