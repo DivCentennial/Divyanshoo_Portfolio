@@ -37,7 +37,10 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         e.preventDefault();
         
         const targetId = this.getAttribute('href');
-        if (targetId === '#') return;
+        if (targetId === '#') {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            return;
+        }
         
         const targetElement = document.querySelector(targetId);
         if (targetElement) {
@@ -51,7 +54,14 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 
 // Typed.js Animation
 const typed = new Typed('.typed-text', {
-    strings: ['.NET Microservices Developer', 'Angular & KnockoutJS Developer', 'Azure & DevOps', 'React Native Developer'],
+    strings: [
+        "Backend Development",
+        "Full Stack Development",
+        "REST APIs & Microservices",
+        "Database Development",
+        "Enterprise Applications",
+        "Problem Solving"
+    ],
     typeSpeed: 50,
     backSpeed: 30,
     loop: true
@@ -182,25 +192,7 @@ const animateOnScroll = () => {
 window.addEventListener('load', animateOnScroll);
 window.addEventListener('scroll', animateOnScroll);
 
-// Form Submission
-const contactForm = document.getElementById('contactForm');
-
-if (contactForm) {
-    contactForm.addEventListener('submit', function(e) {
-        e.preventDefault();
-        
-        // Get form values
-        const formData = new FormData(this);
-        const formProps = Object.fromEntries(formData);
-        
-        // Here you would typically send the form data to a server
-        console.log('Form submitted:', formProps);
-        
-        // Show success message
-        alert('Thank you for your message! I will get back to you soon.');
-        this.reset();
-    });
-}
+document.getElementById('copyright-year').textContent = new Date().getFullYear();
 
 // Set active nav link based on scroll position
 const sections = document.querySelectorAll('section');
